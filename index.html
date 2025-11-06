@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introducción a las Funciones Matemáticas</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            color: #0d47a1;
+            margin: 0 0 15px 0;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(13, 71, 161, 0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #1565c0;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .section {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(13, 71, 161, 0.1);
+            border: 2px solid #e3f2fd;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(13, 71, 161, 0.15);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #0d47a1;
+            margin: 0;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .expand-icon {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .expand-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .section-content.expanded {
+            max-height: 3000px;
+            opacity: 1;
+            margin-top: 15px;
+        }
+
+        .content-text {
+            font-size: 16px;
+            color: #37474f;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .math-formula {
+            background: #f8f9fa;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #0d47a1;
+            margin: 15px 0;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-left: 4px solid #2196f3;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .highlight-title {
+            font-size: 18px;
+            color: #0d47a1;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .function-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .function-card {
+            background: #f8f9fa;
+            border: 2px solid #2196f3;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+        }
+
+        .function-card:hover {
+            transform: scale(1.05);
+            background: #e3f2fd;
+        }
+
+        .function-card h4 {
+            color: #0d47a1;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .function-card .formula {
+            font-size: 16px;
+            color: #1565c0;
+            font-family: 'Times New Roman', serif;
+            margin-bottom: 10px;
+        }
+
+        .function-card .description {
+            font-size: 14px;
+            color: #546e7a;
+        }
+
+        .coordinate-system {
+            width: 100%;
+            max-width: 300px;
+            height: 250px;
+            margin: 20px auto;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .axis {
+            position: absolute;
+            background: #2196f3;
+        }
+
+        .x-axis {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            left: 0;
+        }
+
+        .y-axis {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
+
+        .point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #f44336;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .video-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 12px 0;
+        }
+
+        .bullet {
+            width: 8px;
+            height: 8px;
+            background: #2196f3;
+            border-radius: 50%;
+            margin-right: 12px;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .list-text {
+            font-size: 16px;
+            color: #37474f;
+            line-height: 1.6;
+        }
+
+        .interactive-demo {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .demo-controls {
+            margin: 15px 0;
+        }
+
+        .demo-button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .demo-button:hover {
+            background: #1976d2;
+        }
+
+        .demo-button.active {
+            background: #0d47a1;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .function-examples {
+                grid-template-columns: 1fr;
+            }
+
+            .video-wrapper iframe {
+                height: 200px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <header class="header">
+    <h1 id="main-title">Introducción a las Funciones Matemáticas</h1>
+    <p id="subtitle">Conceptos fundamentales para estudiantes</p>
+   </header>
+   <main class="sections-container"><!-- Sección 1: Definición -->
+    <section class="section">
+     <div class="section-header" onclick="toggleSection(this)">
+      <svg class="icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#2196f3" stroke-width="2" /> <path d="M8 12h8M12 8v8" stroke="#2196f3" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <h2 class="section-title" id="definition-title">¿Qué es una función matemática?</h2>
+      <svg class="expand-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+     </div>
+     <div class="section-content">
+      <p class="content-text">Una <strong>función matemática</strong> es una relación especial entre dos conjuntos, donde cada elemento del primer conjunto (dominio) se relaciona con exactamente un elemento del segundo conjunto (rango o codominio).</p>
+      <div class="math-formula">
+       f: A → B
+      </div>
+      <div class="highlight-box">
+       <div class="highlight-title">
+        💡 Analogía
+       </div>
+       <p class="content-text" style="margin: 0;">Imagina una máquina que transforma números: introduces un valor (entrada) y siempre obtienes un resultado específico (salida). ¡Eso es una función!</p>
+      </div>
+     </div>
+    </section><!-- Sección 2: Elementos -->
+    <section class="section">
+     <div class="section-header" onclick="toggleSection(this)">
+      <svg class="icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1" stroke="#2196f3" stroke-width="2" /> <rect x="14" y="3" width="7" height="7" rx="1" stroke="#2196f3" stroke-width="2" /> <rect x="3" y="14" width="7" height="7" rx="1" stroke="#2196f3" stroke-width="2" /> <rect x="14" y="14" width="7" height="7" rx="1" stroke="#2196f3" stroke-width="2" />
+      </svg>
+      <h2 class="section-title" id="elements-title">Elementos de una función</h2>
+      <svg class="expand-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+     </div>
+     <div class="section-content">
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Variable independiente (x):</strong> El valor de entrada que podemos elegir
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Variable dependiente (y):</strong> El resultado que depende del valor de x
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Dominio:</strong> Conjunto de todos los valores posibles de x
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Rango:</strong> Conjunto de todos los valores posibles de y
+       </div>
+      </div>
+      <div class="math-formula">
+       y = f(x)
+      </div>
+      <p class="content-text">Esta notación se lee: "y es igual a f de x", donde f es el nombre de la función.</p>
+     </div>
+    </section><!-- Sección 3: Representaciones -->
+    <section class="section">
+     <div class="section-header" onclick="toggleSection(this)">
+      <svg class="icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v18h18" stroke="#2196f3" stroke-width="2" /> <path d="M7 12l3-3 4 4 5-5" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <h2 class="section-title" id="representations-title">Formas de representar una función</h2>
+      <svg class="expand-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+     </div>
+     <div class="section-content">
+      <div class="highlight-box">
+       <div class="highlight-title">
+        📝 1. Ecuación algebraica
+       </div>
+       <div class="math-formula">
+        f(x) = 2x + 3
+       </div>
+      </div>
+      <div class="highlight-box">
+       <div class="highlight-title">
+        📊 2. Tabla de valores
+       </div>
+       <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+        <tbody>
+         <tr style="background: #e3f2fd;">
+          <th style="border: 1px solid #2196f3; padding: 8px;">x</th>
+          <th style="border: 1px solid #2196f3; padding: 8px;">f(x)</th>
+         </tr>
+         <tr>
+          <td style="border: 1px solid #2196f3; padding: 8px; text-align: center;">0</td>
+          <td style="border: 1px solid #2196f3; padding: 8px; text-align: center;">3</td>
+         </tr>
+         <tr>
+          <td style="border: 1px solid #2196f3; padding: 8px; text-align: center;">1</td>
+          <td style="border: 1px solid #2196f3; padding: 8px; text-align: center;">5</td>
+         </tr>
+         <tr>
+          <td style="border: 1px solid #2196f3; padding: 8px; text-align: center;">2</td>
+          <td style="border: 1px solid #2196f3; padding: 8px; text-align: center;">7</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+      <div class="highlight-box">
+       <div class="highlight-title">
+        📈 3. Gráfica cartesiana
+       </div>
+       <div class="coordinate-system">
+        <div class="axis x-axis"></div>
+        <div class="axis y-axis"></div>
+        <div class="point" style="left: 50%; top: 70%;"></div>
+        <div class="point" style="left: 60%; top: 60%;"></div>
+        <div class="point" style="left: 70%; top: 50%;"></div>
+        <div class="point" style="left: 80%; top: 40%;"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Sección 4: Tipos de funciones -->
+    <section class="section">
+     <div class="section-header" onclick="toggleSection(this)">
+      <svg class="icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="#2196f3" stroke-width="2" />
+      </svg>
+      <h2 class="section-title" id="types-title">Tipos de funciones</h2>
+      <svg class="expand-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+     </div>
+     <div class="section-content">
+      <div class="interactive-demo">
+       <p class="content-text"><strong>Haz clic en cada tipo para ver su ejemplo:</strong></p>
+       <div class="demo-controls"><button class="demo-button active" onclick="showFunction('linear')">Lineal</button> <button class="demo-button" onclick="showFunction('quadratic')">Cuadrática</button> <button class="demo-button" onclick="showFunction('exponential')">Exponencial</button> <button class="demo-button" onclick="showFunction('logarithmic')">Logarítmica</button>
+       </div>
+       <div id="function-display">
+        <div class="math-formula">
+         f(x) = mx + b
+        </div>
+        <p class="content-text">Función lineal: forma una línea recta</p>
+       </div>
+      </div>
+      <div class="function-examples">
+       <div class="function-card" onclick="highlightCard(this)">
+        <h4>Función Lineal</h4>
+        <div class="formula">
+         f(x) = 2x + 1
+        </div>
+        <div class="description">
+         Gráfica: línea recta
+        </div>
+       </div>
+       <div class="function-card" onclick="highlightCard(this)">
+        <h4>Función Cuadrática</h4>
+        <div class="formula">
+         f(x) = x² - 4x + 3
+        </div>
+        <div class="description">
+         Gráfica: parábola
+        </div>
+       </div>
+       <div class="function-card" onclick="highlightCard(this)">
+        <h4>Función Exponencial</h4>
+        <div class="formula">
+         f(x) = 2ˣ
+        </div>
+        <div class="description">
+         Crecimiento exponencial
+        </div>
+       </div>
+       <div class="function-card" onclick="highlightCard(this)">
+        <h4>Función Logarítmica</h4>
+        <div class="formula">
+         f(x) = log(x)
+        </div>
+        <div class="description">
+         Inversa de exponencial
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Sección 5: Video explicativo -->
+    <section class="section">
+     <div class="section-header" onclick="toggleSection(this)">
+      <svg class="icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="5,3 19,12 5,21" fill="#2196f3" />
+      </svg>
+      <h2 class="section-title" id="video-title">Video explicativo sobre las funciones</h2>
+      <svg class="expand-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+     </div>
+     <div class="section-content">
+      <p class="content-text">Mira este video educativo que complementa perfectamente los conceptos que hemos visto:</p>
+      <div class="video-container">
+       <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/Ll7xfe3HoZE?si=d9idPm6BsQEHAjJA" title="Video explicativo sobre funciones matemáticas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen> </iframe>
+       </div>
+      </div>
+      <p class="content-text">Este video te ayudará a reforzar los conceptos y ver ejemplos adicionales de funciones matemáticas.</p>
+     </div>
+    </section><!-- Sección 6: Importancia -->
+    <section class="section">
+     <div class="section-header" onclick="toggleSection(this)">
+      <svg class="icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3" stroke="#2196f3" stroke-width="2" /> <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3" stroke="#2196f3" stroke-width="2" />
+      </svg>
+      <h2 class="section-title" id="importance-title">Importancia de las funciones</h2>
+      <svg class="expand-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+     </div>
+     <div class="section-content">
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Modelado de fenómenos:</strong> Describen relaciones en la naturaleza y sociedad
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Resolución de problemas:</strong> Herramienta fundamental para encontrar soluciones
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Base del cálculo:</strong> Fundamento para derivadas e integrales
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Aplicaciones prácticas:</strong> Economía, física, ingeniería, medicina
+       </div>
+      </div>
+      <div class="list-item">
+       <div class="bullet"></div>
+       <div class="list-text">
+        <strong>Pensamiento lógico:</strong> Desarrollan el razonamiento matemático
+       </div>
+      </div>
+      <div class="highlight-box" style="margin-top: 20px;">
+       <div class="highlight-title">
+        🎯 Recuerda
+       </div>
+       <p class="content-text" style="margin: 0;">Las funciones son el lenguaje universal de las matemáticas. Dominarlas te abrirá las puertas a conceptos más avanzados y aplicaciones en la vida real.</p>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Introducción a las Funciones Matemáticas",
+            subtitle: "Conceptos fundamentales para estudiantes",
+            definition_title: "¿Qué es una función matemática?",
+            elements_title: "Elementos de una función",
+            representations_title: "Formas de representar una función",
+            types_title: "Tipos de funciones",
+            video_title: "Video explicativo sobre las funciones",
+            importance_title: "Importancia de las funciones",
+            primary_color: "#2196f3",
+            secondary_color: "#0d47a1",
+            background_start: "#e3f2fd",
+            background_end: "#90caf9",
+            text_color: "#37474f",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.expand-icon');
+            
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+
+        function showFunction(type) {
+            const buttons = document.querySelectorAll('.demo-button');
+            const display = document.getElementById('function-display');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const functions = {
+                linear: {
+                    formula: 'f(x) = mx + b',
+                    description: 'Función lineal: forma una línea recta'
+                },
+                quadratic: {
+                    formula: 'f(x) = ax² + bx + c',
+                    description: 'Función cuadrática: forma una parábola'
+                },
+                exponential: {
+                    formula: 'f(x) = aˣ',
+                    description: 'Función exponencial: crecimiento acelerado'
+                },
+                logarithmic: {
+                    formula: 'f(x) = log(x)',
+                    description: 'Función logarítmica: inversa de la exponencial'
+                }
+            };
+            
+            const func = functions[type];
+            display.innerHTML = `
+                <div class="math-formula">${func.formula}</div>
+                <p class="content-text">${func.description}</p>
+            `;
+        }
+
+        function highlightCard(card) {
+            const cards = document.querySelectorAll('.function-card');
+            cards.forEach(c => c.classList.remove('pulse-animation'));
+            card.classList.add('pulse-animation');
+            
+            setTimeout(() => {
+                card.classList.remove('pulse-animation');
+            }, 2000);
+        }
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const bgStart = config.background_start || defaultConfig.background_start;
+            const bgEnd = config.background_end || defaultConfig.background_end;
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.background = `linear-gradient(135deg, ${bgStart} 0%, ${bgEnd} 50%, ${primaryColor}40 100%)`;
+
+            document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById('main-title').style.fontSize = `${baseSize * 2.625}px`;
+            document.getElementById('main-title').style.color = secondaryColor;
+
+            document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+            document.getElementById('subtitle').style.fontSize = `${baseSize * 1.125}px`;
+
+            document.getElementById('definition-title').textContent = config.definition_title || defaultConfig.definition_title;
+            document.getElementById('elements-title').textContent = config.elements_title || defaultConfig.elements_title;
+            document.getElementById('representations-title').textContent = config.representations_title || defaultConfig.representations_title;
+            document.getElementById('types-title').textContent = config.types_title || defaultConfig.types_title;
+            document.getElementById('video-title').textContent = config.video_title || defaultConfig.video_title;
+            document.getElementById('importance-title').textContent = config.importance_title || defaultConfig.importance_title;
+
+            const sectionTitles = document.querySelectorAll('.section-title');
+            sectionTitles.forEach(title => {
+                title.style.fontSize = `${baseSize * 1.5}px`;
+                title.style.color = secondaryColor;
+            });
+
+            const contentTexts = document.querySelectorAll('.content-text');
+            contentTexts.forEach(text => {
+                text.style.fontSize = `${baseSize}px`;
+                text.style.color = textColor;
+            });
+
+            const listTexts = document.querySelectorAll('.list-text');
+            listTexts.forEach(text => {
+                text.style.fontSize = `${baseSize}px`;
+                text.style.color = textColor;
+            });
+
+            const highlightTitles = document.querySelectorAll('.highlight-title');
+            highlightTitles.forEach(title => {
+                title.style.fontSize = `${baseSize * 1.125}px`;
+                title.style.color = secondaryColor;
+            });
+
+            const strokes = document.querySelectorAll('svg [stroke]');
+            strokes.forEach(el => {
+                if (el.getAttribute('stroke') !== 'none') {
+                    el.setAttribute('stroke', primaryColor);
+                }
+            });
+
+            const fills = document.querySelectorAll('svg [fill]:not([fill="none"])');
+            fills.forEach(el => {
+                el.setAttribute('fill', primaryColor);
+            });
+
+            const bullets = document.querySelectorAll('.bullet');
+            bullets.forEach(bullet => {
+                bullet.style.background = primaryColor;
+            });
+
+            const axes = document.querySelectorAll('.axis');
+            axes.forEach(axis => {
+                axis.style.background = primaryColor;
+            });
+
+            const demoButtons = document.querySelectorAll('.demo-button');
+            demoButtons.forEach(btn => {
+                btn.style.background = primaryColor;
+                btn.addEventListener('mouseenter', () => btn.style.background = secondaryColor);
+                btn.addEventListener('mouseleave', () => {
+                    if (!btn.classList.contains('active')) {
+                        btn.style.background = primaryColor;
+                    }
+                });
+            });
+
+            const activeButton = document.querySelector('.demo-button.active');
+            if (activeButton) {
+                activeButton.style.background = secondaryColor;
+            }
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_start || defaultConfig.background_start,
+                            set: (value) => {
+                                config.background_start = value;
+                                window.elementSdk.setConfig({ background_start: value });
+                            }
+                        },
+                        {
+                            get: () => config.background_end || defaultConfig.background_end,
+                            set: (value) => {
+                                config.background_end = value;
+                                window.elementSdk.setConfig({ background_end: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["definition_title", config.definition_title || defaultConfig.definition_title],
+                    ["elements_title", config.elements_title || defaultConfig.elements_title],
+                    ["representations_title", config.representations_title || defaultConfig.representations_title],
+                    ["types_title", config.types_title || defaultConfig.types_title],
+                    ["video_title", config.video_title || defaultConfig.video_title],
+                    ["importance_title", config.importance_title || defaultConfig.importance_title]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99a1bc13a7377eff',t:'MTc2MjQwMjE1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
